@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cote — Les tests tech, cotés au millimètre</title>
+  <meta name="description" content="Cote teste ordinateurs, smartphones, tablettes, écrans et casques : des avis clairs, des mesures et des plans à l’échelle pour acheter sans se tromper.">
+  <meta name="theme-color" content="#FAFAF8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cote">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Cote — Les tests tech, cotés au millimètre">
+  <meta property="og:description" content="Cote teste ordinateurs, smartphones, tablettes, écrans et casques : des avis clairs, des mesures et des plans à l’échelle pour acheter sans se tromper.">
+  <meta property="og:url" content="https://wandrillefm.github.io/cote/">
+  <link rel="canonical" href="https://wandrillefm.github.io/cote/">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Thème appliqué avant le premier affichage : choix enregistré, sinon réglage du système. -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('cote-theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/schematic.css">
+
+  <!-- Bibliothèques facultatives, versions épinglées : sans elles, le site s'affiche sans animation. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha384-z+kih++H4MusvnV4RVSUxpzFn/GVoeNl+dnM4RUkmy8lIBvvB4E1q9sINYhS9Bcj" crossorigin="anonymous"></script>
+
+  <script defer src="js/liens.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/schematic.js"></script>
+  <script defer src="js/specs.js"></script>
+  <script defer src="js/router.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="conteneur site-header__in">
+      <a class="logo" href="#/" aria-label="Cote, retour à l’accueil">
+        <svg viewBox="0 0 80 44" aria-hidden="true" focusable="false">
+          <text class="logo__texte" x="0" y="29" textLength="77" lengthAdjust="spacingAndGlyphs">Cote</text>
+          <path class="logo__cote" d="M1 33v10M78 33v10M2 38h75"/>
+          <path class="logo__fleche" d="M1.5 38l5-2.2v4.4zM77.5 38l-5-2.2v4.4z"/>
+        </svg>
+      </a>
+      <nav id="nav" class="nav" aria-label="Navigation principale">
+        <ul class="nav__liste">
+          <li><a class="nav__lien" href="#/categorie/ordinateurs">Ordinateurs</a></li>
+          <li><a class="nav__lien" href="#/categorie/smartphones">Smartphones</a></li>
+          <li><a class="nav__lien" href="#/categorie/tablettes">Tablettes</a></li>
+          <li><a class="nav__lien" href="#/categorie/ecrans">Écrans</a></li>
+          <li><a class="nav__lien" href="#/categorie/audio">Audio</a></li>
+          <li><a class="nav__lien" href="#/a-propos">À propos</a></li>
+        </ul>
+      </nav>
+      <button class="icone-btn theme-toggle" type="button" aria-pressed="false" aria-label="Mode sombre">
+        <svg class="ico-lune" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M17 12.6A7.4 7.4 0 0 1 7.4 3a7.4 7.4 0 1 0 9.6 9.6z"/></svg>
+        <svg class="ico-soleil" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+      </button>
+      <button class="icone-btn burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <span class="burger__barres" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <div class="progression" aria-hidden="true"><span class="progression__barre"></span></div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <noscript><p class="conteneur noscript">Cote a besoin de JavaScript pour afficher ses tests. Activez-le pour parcourir le magazine.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="conteneur">
+      <div class="site-footer__grille">
+        <div>
+          <a class="logo" href="#/" aria-label="Cote, retour à l’accueil">
+            <svg viewBox="0 0 80 44" aria-hidden="true" focusable="false">
+              <text class="logo__texte" x="0" y="29" textLength="77" lengthAdjust="spacingAndGlyphs">Cote</text>
+              <path class="logo__cote" d="M1 33v10M78 33v10M2 38h75"/>
+              <path class="logo__fleche" d="M1.5 38l5-2.2v4.4zM77.5 38l-5-2.2v4.4z"/>
+            </svg>
+          </a>
+          <p class="site-footer__baseline">Les tests tech, cotés au millimètre.</p>
+          <p class="affiliation"><strong>Liens d’affiliation.</strong> Certains boutons «&#8239;Voir l’offre&#8239;» sont des liens d’affiliation&#8239;: si vous achetez après avoir cliqué, Cote peut toucher une commission, sans surcoût pour vous. Elle ne change jamais nos notes.</p>
+        </div>
+        <nav aria-label="Les tests">
+          <p class="site-footer__titre">Les tests</p>
+          <ul>
+            <li><a class="u-lien" href="#/categorie/ordinateurs">Ordinateurs</a></li>
+            <li><a class="u-lien" href="#/categorie/smartphones">Smartphones</a></li>
+            <li><a class="u-lien" href="#/categorie/tablettes">Tablettes</a></li>
+            <li><a class="u-lien" href="#/categorie/ecrans">Écrans</a></li>
+            <li><a class="u-lien" href="#/categorie/audio">Audio</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Le magazine">
+          <p class="site-footer__titre">Le magazine</p>
+          <ul>
+            <li><a class="u-lien" href="#/a-propos">Méthode et indépendance</a></li>
+            <li><a class="u-lien" href="#/">Derniers tests</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer__mentions">
+        <p>Fiches d’après les données constructeur, prix indicatifs.</p>
+        <p>© 2026 Cote</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

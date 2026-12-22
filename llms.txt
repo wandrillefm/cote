@@ -1,0 +1,51 @@
+# Cote — Les tests tech, cotés au millimètre
+
+Cote est un magazine tech français : ordinateurs, smartphones, tablettes, écrans et audio, avec pour chaque produit un plan coté à l'échelle (dimensions en millimètres, feuille A5 comme étalon), une fiche technique d'après les données constructeur et une photo produit réelle. Les produits marqués « Pas encore testé » n'ont pas de note : aucune note n'est inventée.
+
+Site : https://wandrillefm.github.io/cote/
+
+## Catégories
+
+- Ordinateurs : https://wandrillefm.github.io/cote/#/categorie/ordinateurs
+- Smartphones : https://wandrillefm.github.io/cote/#/categorie/smartphones
+- Tablettes : https://wandrillefm.github.io/cote/#/categorie/tablettes
+- Écrans : https://wandrillefm.github.io/cote/#/categorie/ecrans
+- Audio : https://wandrillefm.github.io/cote/#/categorie/audio
+
+## Fiches produits
+
+- Apple MacBook Air 13 M5 (ordinateurs) : https://wandrillefm.github.io/cote/#/article/apple-macbook-air-13-m5
+- Apple MacBook Neo (ordinateurs) : https://wandrillefm.github.io/cote/#/article/apple-macbook-neo
+- Apple MacBook Pro 14 M5 (ordinateurs) : https://wandrillefm.github.io/cote/#/article/apple-macbook-pro-14-m5
+- Asus Zenbook S 14 (ordinateurs) : https://wandrillefm.github.io/cote/#/article/asus-zenbook-s-14
+- Lenovo Yoga Slim 7x (ordinateurs) : https://wandrillefm.github.io/cote/#/article/lenovo-yoga-slim-7x
+- Asus ROG Zephyrus G16 (ordinateurs) : https://wandrillefm.github.io/cote/#/article/asus-rog-zephyrus-g16
+- Apple iPhone 18 Pro (smartphones) : https://wandrillefm.github.io/cote/#/article/apple-iphone-18-pro
+- Apple iPhone 18 Pro Max (smartphones) : https://wandrillefm.github.io/cote/#/article/apple-iphone-18-pro-max
+- Apple iPhone 17 (smartphones) : https://wandrillefm.github.io/cote/#/article/apple-iphone-17
+- Google Pixel 11 Pro (smartphones) : https://wandrillefm.github.io/cote/#/article/google-pixel-11-pro
+- Google Pixel 10a (smartphones) : https://wandrillefm.github.io/cote/#/article/google-pixel-10a
+- Samsung Galaxy S26 Ultra (smartphones) : https://wandrillefm.github.io/cote/#/article/samsung-galaxy-s26-ultra
+- Samsung Galaxy S26 (smartphones) : https://wandrillefm.github.io/cote/#/article/samsung-galaxy-s26
+- Fairphone 6 (smartphones) : https://wandrillefm.github.io/cote/#/article/fairphone-6
+- Apple iPad Air 11 M4 (tablettes) : https://wandrillefm.github.io/cote/#/article/apple-ipad-air-11-m4
+- Apple iPad 11 A16 (tablettes) : https://wandrillefm.github.io/cote/#/article/apple-ipad-11-a16
+- Apple iPad Pro 13 M5 (tablettes) : https://wandrillefm.github.io/cote/#/article/apple-ipad-pro-13-m5
+- Apple iPad mini A17 Pro (tablettes) : https://wandrillefm.github.io/cote/#/article/apple-ipad-mini-a17-pro
+- Samsung Galaxy Tab S10 FE (tablettes) : https://wandrillefm.github.io/cote/#/article/samsung-galaxy-tab-s10-fe
+- Apple Studio Display (ecrans) : https://wandrillefm.github.io/cote/#/article/apple-studio-display
+- Dell UltraSharp U2725QE (ecrans) : https://wandrillefm.github.io/cote/#/article/dell-ultrasharp-u2725qe
+- Dell UltraSharp U2424H (ecrans) : https://wandrillefm.github.io/cote/#/article/dell-ultrasharp-u2424h
+- Asus ProArt PA278CV (ecrans) : https://wandrillefm.github.io/cote/#/article/asus-proart-pa278cv
+- Sony WH-1000XM6 (audio) : https://wandrillefm.github.io/cote/#/article/sony-wh-1000xm6
+- Bose QuietComfort Ultra 2 (audio) : https://wandrillefm.github.io/cote/#/article/bose-quietcomfort-ultra-2
+- Apple AirPods Max (audio) : https://wandrillefm.github.io/cote/#/article/apple-airpods-max
+- Sennheiser Momentum 4 (audio) : https://wandrillefm.github.io/cote/#/article/sennheiser-momentum-4
+- Apple AirPods Pro 3 (audio) : https://wandrillefm.github.io/cote/#/article/apple-airpods-pro-3
+- Apple AirPods 4 (audio) : https://wandrillefm.github.io/cote/#/article/apple-airpods-4
+- Google Pixel Buds Pro 2 (audio) : https://wandrillefm.github.io/cote/#/article/google-pixel-buds-pro-2
+
+## Méthode
+
+- À propos, méthode et indépendance : https://wandrillefm.github.io/cote/#/a-propos
+- Prix indicatifs, à vérifier chez le marchand. Certains boutons « Voir l'offre » sont des liens d'affiliation, sans surcoût pour l'acheteur ; la commission ne change jamais les notes.
