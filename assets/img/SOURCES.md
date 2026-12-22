@@ -1,0 +1,94 @@
+# Sources des photos produits
+
+Photos produit réelles (constructeur ou revendeur), récupérées le 22/12/2026, recadrées sur fond blanc en WebP 1440×1080. Droits à confirmer / remplacer par les visuels des flux d’affiliation ou kits presse officiels avant monétisation, comme pour les autres sites.
+
+- **Apple MacBook Air 13 M5** (`apple-macbook-air-13-m5.webp`)
+  - Page : https://Mediamart.vn/laptop/macbook-air-m5-13-mdh74sa-a-silver-apple-m5-chip-with-10-core-cpu-and-8-core-gpu-16gb-512gb-ssd
+  - Image : https://mediamart.vn/images/uploads/data-2026/gh-3751Mc.jpg
+- **Apple MacBook Neo** (`apple-macbook-neo.webp`)
+  - Page : https://www.galaxus.it/it/s1/product/apple-macbook-neo-2026-13-256-gb-8-gb-de-apple-a18-pro-notebook-68052685
+  - Image : https://static01.galaxus.com/productimages/4/1/8/4/9/7/6/2/3/0/6/3/9/5/8/1/2/5/1/019cb99c-3c7d-7b3d-a7af-6e7230bac676_sea.jpeg
+- **Apple MacBook Pro 14 M5** (`apple-macbook-pro-14-m5.webp`)
+  - Page : https://macfinder.co.uk/product/2025-apple-macbook-pro-14-inch-m5-10-core-16gb-1tb-silver-3/
+  - Image : https://macfinder.co.uk/wp-content/uploads/2025/11/img-MacBook-Pro-Retina-14-Inch-26106.jpg
+- **Asus Zenbook S 14** (`asus-zenbook-s-14.webp`)
+  - Page : https://www.alternate.nl/ASUS/Zenbook-S-14-UX5406SA-PV029W-14-inch-Copilotplus-laptop/html/product/1938303
+  - Image : https://www.alternate.nl/p/1200x630/3/0/ASUS_Zenbook_S_14_UX5406SA_PV029W_14___Copilot__laptop@@1938303_31.jpg
+- **Lenovo Yoga Slim 7x** (`lenovo-yoga-slim-7x.webp`)
+  - Page : https://www.notebookinfo.de/produkt/lenovo-yoga-slim-7x-14q8y11-83qrcto1wwde1-48808
+  - Image : https://media.notebookinfo.de/produkt/48808/1750x1300/center/f3f5f7/lenovo-yoga-slim-7x-14q8y11-83qrcto1wwde1-4.jpg
+- **Asus ROG Zephyrus G16** (`asus-rog-zephyrus-g16.webp`)
+  - Page : https://www.mironet.at/asus-rog-zephyrus-g16-gu605cp-grau-gaminglaptop-16-wqxga-oled-core-ultra-9-285h-32-gb-1-tb-ssd-rtx-5070-8-gb+dp1063810/
+  - Image : https://images.mironet.at/foto/w3/50226237/6ace4eab07bcd.jpeg.add.webp
+- **Apple iPhone 18 Pro** (`apple-iphone-18-pro.webp`)
+  - Page : https://www.digitec.ch/en/s1/product/apple-iphone-18-pro-256-gb-glacier-630-dual-sim-5g-smartphones-76663416
+  - Image : https://static01.galaxus.com/productimages/7/0/2/2/4/1/1/3/9/9/7/2/1/1/3/1/7/0/2/01a08a49-6adf-731e-a252-a08658f1b038_sea.jpeg
+- **Apple iPhone 18 Pro Max** (`apple-iphone-18-pro-max.webp`)
+  - Page : https://www.apple.com/de/shop/buy-iphone/iphone-18-pro/6,9%22-display-256gb-schwarz
+  - Image : https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-202609-6-9inch-black_AV1?wid=5120&hei=2880&fmt=webp&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCYTBPcjFUQzN2eEEzbTlaeVZmVmk4T1cvVjg4Q2h4WWRjcFAyYlBrM0N1bEhWcGJKR1VxOTRYTVYvTWhsL25DOEE3b3pFWnhZZ2g0M0pRR0pEdHVSRUhOWndGa21oeDRMUFpMS1Q1YVdyV3Zwam9Cc2Q3VGxJWUNPc0FPNUZlOC9R&traceId=1
+- **Apple iPhone 17** (`apple-iphone-17.webp`)
+  - Page : https://www.johnlewis.com/brand/apple/iphone-15/iphone-17/green/interest-bearing-credit/_/N-1z13zz4ZpdwtZq3v4Z1z141f5Zq1im
+  - Image : https://media.johnlewiscontent.com/i/JohnLewis/114322947?
+- **Google Pixel 11 Pro** (`google-pixel-11-pro.webp`)
+  - Page : https://aetka.de/shop/de/pixel-11-pro-71525/68
+  - Image : https://mam.mobile-order.de/b2/b2af/b2af4bb9-f2c8-4b59-a93d-a3019ab1fc17/b2af4bb9-f2c8-4b59-a93d-a3019ab1fc17_screenGr.jpg
+- **Google Pixel 10a** (`google-pixel-10a.webp`)
+  - Page : https://yoobu.shop/produit/google-pixel-10a-sept-ans-de-mises-a-jour-et-de-nouvelles-fonctionnalites-plus-de-30-heures-dautonomie-coach-photo-gemini-live-securite-pixel-noir-volcanique-128gb/
+  - Image : https://styoobuprodm.blob.core.windows.net/images/2026/12/google_pixel_10a_sept_ans_de_mises_jour_et_de_nouv_cover_1UMUU2C_SLY_1500.jpg
+- **Samsung Galaxy S26 Ultra** (`samsung-galaxy-s26-ultra.webp`)
+  - Page : https://www.wireless.walmart.ca/product/samsung-s26-ultra/
+  - Image : https://www.wireless.walmart.ca/wp-content/uploads/2026/02/SM-S948_GalaxyS26Ultra_DevicePenBackR30_Black.jpg
+- **Samsung Galaxy S26** (`samsung-galaxy-s26.webp`)
+  - Page : https://shop.mixel.ch/it/product/samsung-galaxy-s26-256-gb-cobalt-violet-2039461
+  - Image : https://cdn.competec.ch/images2/2/4/3/412116342/412116342_xxl3.jpg?export=Ga4PCo68TlLe9g
+- **Fairphone 6** (`fairphone-6.webp`)
+  - Page : https://www.alternate.de/Fairphone/Das-Fairphone-Gen-6-256GB-Handy/html/product/100121382
+  - Image : https://www.alternate.de/p/1200x630/2/8/Das_Fairphone__Gen__6__256GB__Handy@@100121382.jpg
+- **Apple iPad Air 11 M4** (`apple-ipad-air-11-m4.webp`)
+  - Page : https://portal.auratechnologies.co.uk/apple-ipad-air-apple-m-256-gb-27-9-cm-11-12-gb-wi-fi-7-802-11be-ipados-26-beige-mh374kn-a.html
+  - Image : https://media.stockinthechannel.com/pic/ViqAy9EOiUyJG-0utByROQ.c-r.jpg
+- **Apple iPad 11 A16** (`apple-ipad-11-a16.webp`)
+  - Page : https://cjsinstitute.in/?o=8313686561
+  - Image : https://zayoom.com/cdn/shop/files/Apple-iPad-11th-Gen-Tablet-A16-Chip-128GB-Wifi-11inch---BlueDKJJDDIID.jpg
+- **Apple iPad Pro 13 M5** (`apple-ipad-pro-13-m5.webp`)
+  - Page : https://www.popsy.app/en-bh/c/model/ipad-pro-13''-m5-%282025%29
+  - Image : https://firebasestorage.googleapis.com/v0/b/popsy-assets/o/tablet%2FApple-iPad-Pro-13-M5-2025%2FSpace-Black%2F1.jpg?alt=media
+- **Apple iPad mini A17 Pro** (`apple-ipad-mini-a17-pro.webp`)
+  - Page : https://www.shi.ca/product/49022011/Apple-iPad-mini-A17-Pro-Wi-Fi
+  - Image : https://cdn.cs.1worldsync.com/2b/00/2b00bd4c-80e7-4abe-9342-1007dd55e174.jpg
+- **Samsung Galaxy Tab S10 FE** (`samsung-galaxy-tab-s10-fe.webp`)
+  - Page : https://www.alternate.de/Samsung/Galaxy-Tab-S10-FE-128GB-Tablet-PC/html/product/100127269
+  - Image : https://www.alternate.de/p/1200x630/9/6/Samsung_Galaxy_Tab_S10_FE_128GB__Tablet_PC@@100127269_3.jpg
+- **Apple Studio Display** (`apple-studio-display.webp`)
+  - Page : https://www.plaisio.gr/product/pc-perifereiaka/othones/oles-oi-othones/apple-27-studio-display-nano-texture-glass-tilt-and-height-adjustable_4762118
+  - Image : https://res.plaisio.gr/image/upload/c_limit,f_auto,w_2048,q_75/Shared/Product/Multimedia-Descriptions/4762118/3942600-Tiles-1-5K-Retina-Display.jpg
+- **Dell UltraSharp U2725QE** (`dell-ultrasharp-u2725qe.webp`)
+  - Page : https://www.dell.com/ (image officielle Dell U2725QE)
+  - Image : https://i.dell.com/assetlink/img/global/u2725qe-cfp-00030lf090-gy-dl16xzy-large.png?hei=1500&wid=1500
+- **Dell UltraSharp U2424H** (`dell-ultrasharp-u2424h.webp`)
+  - Page : https://www.geeknetic.es/comparador-precios/dell-ultrasharp-u2424h-238-led-ips-fullhd-120hz/comprar/
+  - Image : https://acf.geeknetic.es/cpi/imgp/products/13478/13478-dell-ultrasharp-u2424h-238-led-ips-fullhd-120hz-1725027318.png?f=webp
+- **Asus ProArt PA278CV** (`asus-proart-pa278cv.webp`)
+  - Page : http://jonesandassociatescommunications.com/shop/incurved/uxorially3940244417.html
+  - Image : https://dlcdnwebimgs.asus.com/gain/21b557b7-e962-4282-a13d-ae32866275c3/
+- **Sony WH-1000XM6** (`sony-wh-1000xm6.webp`)
+  - Page : https://mikeshouts.com/sony-wh-1000xm6-wireless-headphones/
+  - Image : https://d2cdo4blch85n8.cloudfront.net/wp-content/uploads/2025/05/Sony-WH-1000XM6-Wireless-Noise-Cancelling-Headphones.jpg
+- **Bose QuietComfort Ultra 2** (`bose-quietcomfort-ultra-2.webp`)
+  - Page : https://www.crutchfield.com/ (Bose QuietComfort Ultra 2nd Gen, réf. QCULT2B)
+  - Image : https://images.crutchfieldonline.com/products/2025/36/018/g018QCULT2B-o_other0.jpg
+- **Apple AirPods Max** (`apple-airpods-max.webp`)
+  - Page : https://thepointsguy.com/travel-gear/amazon-apple-black-friday-deals/
+  - Image : https://runway-media-production.global.ssl.fastly.net/us/originals/2022/11/Apple-AirPods-Max-Wireless-Over-Ear-Headphones_Apple.jpg?width=3840
+- **Sennheiser Momentum 4** (`sennheiser-momentum-4.webp`)
+  - Page : https://ca.sennheiser-hearing.com/fr-ca/collections/id-me-shop/products/momentum-4-wireless
+  - Image : https://ca.sennheiser-hearing.com/cdn/shop/files/Sennheiser_MOMENTUM_4_Wireless_Graphite_Bluetooth_Headphones.jpg
+- **Apple AirPods Pro 3** (`apple-airpods-pro-3.webp`)
+  - Page : https://www.t-mobile.com/devices/new-apple-iphone-release
+  - Image : https://t-mobile.scene7.com/is/image/Tmusprod/Airpods-Pro3-with-Logo%204x3-logo-lockup-V2:4x3?ts=1775062737714&dpr=on
+- **Apple AirPods 4** (`apple-airpods-4.webp`)
+  - Page : https://www.johnlewis.com/apple-airpods-4th-generation-with-usb-c-charging-case-2024/p112608886
+  - Image : https://media.johnlewiscontent.com/i/JohnLewis/112608750alt1?fmt=auto&$background-off-white$
+- **Google Pixel Buds Pro 2** (`google-pixel-buds-pro-2.webp`)
+  - Page : https://www.techguide.com.au/guides/mobiles-guides/google-unveils-stunning-pixel-10-smartphone-range-pixel-watch-4-pixels-buds-earphones-and-a-new-magnetic-wireless-charging-solution/
+  - Image : https://www.techguide.com.au/wp-content/uploads/2025/08/PixelBudsPro2_Moonstone_Incase.jpeg
