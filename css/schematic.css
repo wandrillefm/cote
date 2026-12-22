@@ -1,0 +1,469 @@
+/* =============================================================================
+   COTE — schematic.css : plans cotés, stylo Bic, légende, cartes
+   « Comprendre les specs », pictogrammes, analogies et plan de la 404.
+   Traits de 1 à 1,5 px en non-scaling-stroke ; axes en trait mixte.
+   ============================================================================= */
+
+/* ---------- Traits communs ---------- */
+:is(.plan-svg, .silhouette, .bic svg, .bic-ref, .analogie__dessin) path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:is(.plan-svg, .silhouette, .bic svg, .bic-ref) path { vector-effect: non-scaling-stroke; }
+.k-contour { stroke-width: 1.5; }
+.k-detail { stroke-width: 1; opacity: .6; }
+.k-cache { stroke-width: 1; stroke-dasharray: 5 4; opacity: .55; }
+.k-plein { fill: var(--paper) !important; }
+.k-accent { stroke: var(--accent-ink) !important; stroke-width: 1.5; }
+.k-fin { stroke-width: 1; stroke-dasharray: 3 3; }
+.silhouette .k-contour { stroke-width: 1.25; }
+.sil-cote { stroke: var(--accent-ink) !important; stroke-width: 1; }
+
+/* ---------- Planche ---------- */
+.plan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  margin-bottom: var(--s3);
+}
+.plan-bic {
+  flex-basis: 100%;
+  font: 500 var(--fs-14)/1.4 var(--mono);
+}
+@media (min-width: 1024px) { .plan-bic { flex-basis: auto; margin-left: auto; } }
+
+.plan-layout { display: grid; gap: var(--s3); }
+@media (min-width: 1024px) {
+  .plan-layout { grid-template-columns: minmax(0, 1fr) 288px; align-items: start; }
+  .legende { position: sticky; top: calc(var(--header-h) + 24px); }
+}
+
+/* Papier millimétré (clair) ou blueprint (sombre) : grille de 8 et 40 px. */
+.plan-sheet {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  color: var(--plan-ink);
+}
+.plan-sheet__dessin { width: 100%; }
+
+.plan-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--mono); }
+.plan-svg text { fill: currentColor; stroke: none; }
+.vue__titre { font-size: 11px; font-weight: 500; letter-spacing: .08em; opacity: .8; }
+.axe { stroke-width: .75 !important; stroke-dasharray: 16 3 2 3; opacity: .45; }
+.vue__b { color: var(--plan-b); }
+.vue__b path { stroke-width: 1.25; stroke-dasharray: 6 4; opacity: 1; }
+
+/* Cotes : lignes d'attache, ligne de cote, flèches, valeur en mono. */
+.cote { cursor: pointer; transition: opacity .3s var(--ease-out); }
+.cote__ext { stroke-width: .75; opacity: .7; }
+.cote__ligne { stroke-width: 1; }
+.cote__fleches { fill: currentColor !important; stroke: none !important; }
+.cote__zone { stroke: transparent !important; stroke-width: 22px !important; pointer-events: stroke; }
+.plan-svg .cote__val {
+  font-size: 12px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.cote__val--grand { font-size: 16px !important; font-weight: 700 !important; fill: var(--accent-ink) !important; }
+.cote__point { fill: currentColor; }
+.repere circle { fill: var(--paper); stroke: currentColor; stroke-width: 1; }
+.repere text { font-size: 11px; font-weight: 700; }
+
+/* Cartouche */
+.cartouche__trait { stroke-width: 1; }
+.cartouche text { font-size: 11px; letter-spacing: .04em; }
+.plan-svg .cartouche__txt--fort { font-weight: 700; }
+.plan-svg .cartouche__produit { font: 400 18px var(--serif); letter-spacing: 0; }
+.cartouche__masse { cursor: pointer; }
+.cartouche > * { transition: opacity .3s var(--ease-out); }
+
+/* Repère actif : accent ; le reste passe à 35 %. */
+.vue { transition: opacity .3s var(--ease-out); }
+.plan-svg.has-actif :is(.vue, .cote, .cartouche > *):not(.is-actif) { opacity: .35; }
+.plan-sheet.is-trace :is(.vue, .cote, .cartouche > *, .bic) { transition: none; }
+.plan-svg .is-actif { color: var(--accent-ink); }
+.plan-svg .is-actif .repere circle { fill: var(--accent); stroke: var(--accent); }
+.plan-svg .is-actif .repere text { fill: var(--on-accent); }
+
+/* Stylo Bic à l'échelle, déplaçable */
+.bic {
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: var(--plan-ink);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity .3s var(--ease-out);
+}
+.bic svg { width: 100%; height: auto; overflow: visible; }
+.bic:hover, .bic.is-drag, .bic:focus-visible { color: var(--accent-ink); }
+.bic.is-drag { cursor: grabbing; }
+.bic__label { font: 500 11px/1 var(--mono); letter-spacing: .06em; white-space: nowrap; }
+.plan-sheet.has-actif .bic { opacity: .35; }
+.bic-ref { color: var(--plan-ink); overflow: visible; }
+
+/* Légende et panneau de détail */
+.legende {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+.legende__titre { color: var(--muted); font: 500 var(--fs-12)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.legende__liste { display: grid; gap: 4px; }
+.legende__item {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  font-size: var(--fs-14);
+  text-align: left;
+  cursor: pointer;
+}
+.legende__item:hover, .legende__item.is-actif { border-color: var(--line-strong); background: var(--sunken); }
+.legende__item[aria-pressed="true"] { border-color: var(--accent-ink); }
+.bulle {
+  display: inline-grid;
+  place-items: center;
+  width: 24px; height: 24px;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 700 11px/1 var(--mono);
+}
+.legende__item.is-actif .bulle { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.legende__val { font: 500 var(--fs-12)/1 var(--mono); white-space: nowrap; }
+.legende__cmp { display: grid; gap: 6px; color: var(--ink-2); font-size: var(--fs-12); line-height: 1.5; }
+.legende__ecarts { display: block; margin-top: 4px; font-family: var(--mono); }
+.trait-ex { display: inline-block; width: 28px; margin-right: 8px; border-top: 1.5px solid var(--plan-ink); vertical-align: middle; }
+.trait-ex--tirets { border-top-style: dashed; border-color: var(--plan-b); }
+.legende__detail {
+  min-height: 132px;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-14);
+}
+.legende__detail-nom { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.legende__detail-val { margin: 8px 0 4px; font: 500 var(--fs-20)/1.3 var(--mono); }
+.legende__detail-cmp { margin-top: 8px; color: var(--ink-2); font-family: var(--mono); font-size: var(--fs-12); }
+.legende__aide { color: var(--muted); }
+.plan-aide { margin-top: 12px; color: var(--muted); font-size: var(--fs-12); }
+
+/* Version réduite (accueil) */
+.plan-sheet--mini { border-radius: var(--r); }
+
+/* ---------- Cartes « Comprendre les specs » ---------- */
+.specs .seg--profils { margin-bottom: var(--s4); }
+/* Carrousel à défilement magnétique sur mobile, 2 colonnes ensuite. */
+.specs-grid {
+  position: relative; /* garde les .sr-only dans le carrousel */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, 420px);
+  gap: var(--s2);
+  margin-inline: calc(-1 * var(--gouttiere));
+  padding: 4px var(--gouttiere) var(--s2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gouttiere);
+}
+.specs-grid > * { scroll-snap-align: start; }
+@media (min-width: 768px) {
+  .specs-grid {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s3);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+.spec-card {
+  container-type: inline-size; /* les règles @container plus bas suivent la largeur de la carte */
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+.spec-card__tete { display: grid; gap: 6px; }
+.spec-card__nom { display: flex; align-items: center; gap: 8px; font: 600 var(--fs-14)/1.3 var(--sans); }
+.spec-card__court {
+  padding: 3px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--muted);
+  font: 500 var(--fs-11)/1 var(--mono);
+}
+.spec-card__valeur {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 400 clamp(3rem, 2.4rem + 2.4vw, 4.5rem)/1 var(--serif);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.spec-card__unite { color: var(--ink-2); font: 500 var(--fs-16)/1 var(--mono); letter-spacing: 0; }
+.spec-card__mesure { color: var(--muted); font-size: var(--fs-12); }
+
+/* Règle graduée */
+.regle { display: grid; gap: 8px; }
+.regle__piste {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--sunken);
+}
+.regle__zones { position: absolute; inset: 0; }
+.zone { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line-strong); color: var(--ink); }
+.zone:first-child { border-left: 0; }
+/* Zones distinguées par la densité des hachures et leur nom, pas par la couleur. */
+.zone::before,
+.ech::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .28;
+  background: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px var(--pas, 8px));
+}
+.zone--0::before, .ech--0::before { background: none; }
+.zone--1, .ech--1 { --pas: 10px; }
+.zone--2, .ech--2 { --pas: 6px; }
+.zone--3, .ech--3 { --pas: 3.5px; }
+.zone--4::before, .ech--4::before {
+  background:
+    repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 4px);
+}
+.zone.is-actuelle::before { opacity: .42; }
+.zone__nom {
+  position: absolute;
+  top: 5px; left: 5px;
+  max-width: calc(100% - 8px);
+  padding: 1px 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--sunken);
+  color: var(--ink-2);
+  font: 500 var(--fs-11)/1.2 var(--mono);
+  letter-spacing: .02em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.zone.is-actuelle .zone__nom { color: var(--ink); font-weight: 700; }
+.regle__ticks { position: absolute; left: 0; bottom: 0; width: 100%; height: 12px; color: var(--ink-2); }
+.regle__ticks path { fill: none; stroke: currentColor; stroke-width: 1; }
+.regle__autre {
+  position: absolute;
+  top: 60%;
+  width: 11px; height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--surface);
+}
+/* Marqueur : élément pleine largeur translaté de x % (seul transform est animé). */
+.regle__curseur {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--x) * 1%));
+  pointer-events: none;
+}
+.regle__pointe { position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--accent); }
+.regle__pointe::before,
+.regle__pointe::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  border: 6px solid transparent;
+}
+.regle__pointe::before { top: 0; border-top-color: var(--accent); }
+.regle__pointe::after { bottom: 0; border-bottom-color: var(--accent); }
+
+.regle__paliers { position: relative; height: 30px; }
+.palier {
+  position: absolute;
+  top: 0;
+  min-height: 28px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-2);
+  font: 500 var(--fs-11)/1 var(--mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+.palier:hover { border-color: var(--line-strong); color: var(--ink); }
+.palier[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+
+.regle__legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--muted);
+  font: 500 var(--fs-11)/1.5 var(--mono);
+}
+.leg { display: inline-flex; align-items: center; gap: 6px; }
+.ech {
+  position: relative;
+  width: 16px; height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--ink);
+}
+.leg__autre { width: 10px; height: 10px; border: 1.5px solid var(--ink); border-radius: 50%; }
+
+.palier-info:empty { display: none; }
+.palier-info {
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+  font-size: var(--fs-14);
+}
+.palier-info__titre { margin-bottom: 6px; font-weight: 600; }
+.palier-info__liste { display: grid; gap: 2px; }
+.palier-info__liste .is-ko { color: var(--muted); }
+
+.spec-card__verdict { font: 400 var(--fs-20)/1.35 var(--serif); font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem); }
+.spec-card__note { color: var(--ink-2); font-size: var(--fs-14); }
+.spec-card__note-label {
+  margin-right: 6px;
+  color: var(--accent-ink);
+  font: 600 var(--fs-11)/1 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Usages : pictogramme actif ou grisé (+ symbole, + bordure pleine ou tiretée) */
+.usages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.usage {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 10px;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-14);
+  line-height: 1.3;
+}
+.usage .icone { grid-row: span 2; width: 24px; height: 24px; }
+.usage__seuil { color: var(--muted); font: 500 var(--fs-11)/1.3 var(--mono); }
+.usage.is-ok .icone { color: var(--accent-ink); }
+.usage.is-ko { border-style: dashed; color: var(--muted); }
+.usage.is-ko .icone { opacity: .55; }
+.icone path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Analogie dessinée */
+.analogie {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s2);
+  padding: 14px;
+  border-radius: var(--r-sm);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 8px 8px;
+  color: var(--plan-ink);
+}
+.analogie__dessin { width: 112px; height: auto; overflow: visible; }
+.analogie__texte { color: var(--plan-ink); font-size: var(--fs-14); line-height: 1.5; }
+
+/* Carte étroite (carrousel mobile, 2 colonnes sur tablette) : une colonne,
+   et seul le nom de la zone atteinte reste écrit sur la règle (la légende donne les autres). */
+@container (max-width: 400px) {
+  .usages { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 360px) {
+  .analogie { grid-template-columns: minmax(0, 1fr); }
+  .zone__nom { display: none; }
+  .zone.is-actuelle .zone__nom { display: block; z-index: 3; max-width: none; }
+}
+.analogie__niveau { fill: var(--accent) !important; stroke: none !important; opacity: .22; }
+.analogie__px { fill: currentColor !important; stroke: none !important; opacity: .72; }
+
+.spec-card__situer {
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--fs-14);
+}
+.spec-card__situer strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font: 600 var(--fs-11)/1 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Étalon (À propos) ---------- */
+.etalon { width: 100%; max-width: 760px; margin-inline: auto; }
+.etalon .cote__val { font-size: 7.5px; stroke-width: 2px; }
+
+/* ---------- Plan de la 404 : se trace en CSS (sans bibliothèque) ---------- */
+.plan-erreur { width: 100%; max-width: 680px; margin-inline: auto; }
+.trace-css { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: trace 1.6s var(--ease) forwards; }
+.trace-css:nth-of-type(3) { animation-delay: .25s; }
+.trace-css:nth-of-type(4) { animation-delay: .45s; }
+.apparait { opacity: 0; animation: apparait .6s var(--ease-out) 1.3s forwards; }
+/* Petits écrans : le dessin rétrécit, ses textes grossissent (11 px minimum à l'écran). */
+@media (max-width: 600px) {
+  .plan-erreur .cote__val { font-size: 22px; }
+  .plan-erreur .cote__val--grand { font-size: 30px !important; }
+  .plan-erreur .cartouche text { font-size: 17px; }
+}
+@keyframes trace { to { stroke-dashoffset: 0; } }
+@keyframes apparait { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .trace-css { animation: none !important; stroke-dashoffset: 0; }
+  .apparait { animation: none !important; opacity: 1; }
+}
