@@ -2296,7 +2296,7 @@ COTE.aPropos = {
     {
       titre: "Notre indépendance",
       texte: [
-                "Certains boutons « Voir l’offre » sont des liens d’affiliation : si vous achetez après avoir cliqué, Cote peut toucher une commission, sans surcoût pour vous. Cette commission ne dépend jamais de la note : un produit médiocre reste médiocre, même s’il rapporte."
+                "Les boutons « Voir l’offre » mènent à Amazon.fr. Ce ne sont pas des liens d’affiliation : Cote ne touche aucune commission sur vos achats."
       ]
     },
     {
