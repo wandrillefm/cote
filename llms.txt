@@ -48,4 +48,4 @@ Site : https://wandrillefm.github.io/cote/
 ## Méthode
 
 - À propos, méthode et indépendance : https://wandrillefm.github.io/cote/#/a-propos
-- Prix indicatifs, à vérifier chez le marchand. Certains boutons « Voir l'offre » sont des liens d'affiliation, sans surcoût pour l'acheteur ; la commission ne change jamais les notes.
+- Prix indicatifs, à vérifier chez le marchand. Les boutons « Voir l'offre » mènent à Amazon.fr ; ce ne sont pas des liens d'affiliation et Cote ne touche aucune commission.
