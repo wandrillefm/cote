@@ -1,6 +1,6 @@
 # Sources des photos produits
 
-Photos produit réelles (constructeur ou revendeur), récupérées le 22/12/2026, recadrées sur fond blanc en WebP 1440×1080. Droits à confirmer / remplacer par les visuels des flux d’affiliation ou kits presse officiels avant monétisation, comme pour les autres sites.
+Photos produit réelles (constructeur ou revendeur), récupérées le 22/12/2026, recadrées sur fond blanc en WebP 1440×1080. Droits à confirmer / remplacer par les visuels des flux marchands ou kits presse officiels avant monétisation, comme pour les autres sites.
 
 - **Apple MacBook Air 13 M5** (`apple-macbook-air-13-m5.webp`)
   - Page : https://Mediamart.vn/laptop/macbook-air-m5-13-mdh74sa-a-silver-apple-m5-chip-with-10-core-cpu-and-8-core-gpu-16gb-512gb-ssd
