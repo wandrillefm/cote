@@ -48,4 +48,5 @@ Site : https://cote-fr.pages.dev/
 ## Méthode
 
 - À propos, méthode et indépendance : https://cote-fr.pages.dev/a-propos/
-- Prix indicatifs, à vérifier chez le marchand. Certains boutons « Voir l'offre » sont des liens d'affiliation, sans surcoût pour l'acheteur ; la commission ne change jamais les notes.
+- Prix indicatifs, à vérifier chez le marchand.
+- Mentions légales : https://cote-fr.pages.dev/mentions-legales/
