@@ -117,11 +117,11 @@ var COTE = window.COTE || {};
     const boutons = liens.map(url => {
       let domaine;
       try { domaine = new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
-      return `<a class="btn btn--offre" href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored">`
-        + `<span>Voir l’offre</span><span class="btn__domaine">${esc(domaine)}</span><span class="sr-only"> (nouvel onglet, lien d’affiliation)</span></a>`;
+      return `<a class="btn btn--offre" href="${esc(url)}" target="_blank" rel="noopener noreferrer">`
+        + `<span>Voir l’offre</span><span class="btn__domaine">${esc(domaine)}</span><span class="sr-only"> (nouvel onglet)</span></a>`;
     }).join('');
     if (!boutons) return '';
-    return `<div class="offres">${boutons}<p class="offres__mention">Lien${liens.length > 1 ? 's' : ''} d’affiliation · <a href="/a-propos/">pourquoi ?</a></p></div>`;
+    return `<div class="offres">${boutons}</div>`;
   }
 
   const ariane = (liens, courant) => `<nav class="ariane" aria-label="Fil d’Ariane"><ol>`

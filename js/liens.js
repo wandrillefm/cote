@@ -3,7 +3,7 @@
    -----------------------------------------------------------------------------
    MODIFIER UN LIEN EN 10 SECONDES
      1. Cherchez le produit ci-dessous (Ctrl+F / Cmd+F sur son nom).
-     2. Remplacez l’URL située après « : » par la vôtre (lien d’affiliation).
+     2. Remplacez l’URL située après « : » par la vôtre (lien marchand).
      3. Enregistrez le fichier. C’est tout : rien d’autre à toucher.
 
    AJOUTER UN LIEN
