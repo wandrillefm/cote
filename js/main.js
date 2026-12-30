@@ -42,8 +42,8 @@ var COTE = window.COTE || {};
   const cat = slug => COTE.categories.find(c => c.slug === slug) || { slug: slug, nom: slug, intro: '' };
   const parDate = () => COTE.articles.slice().sort((a, b) => b.date.localeCompare(a.date));
   const parNote = () => COTE.articles.slice().sort((a, b) => b.note - a.note || b.date.localeCompare(a.date));
-  const urlArticle = a => '#/article/' + encodeURIComponent(a.slug);
-  const urlCategorie = slug => '#/categorie/' + encodeURIComponent(slug);
+  const urlArticle = a => '/article/' + encodeURIComponent(a.slug) + '/';
+  const urlCategorie = slug => '/categorie/' + encodeURIComponent(slug) + '/';
   /** « Produit : accroche » → [produit, accroche avec majuscule]. */
   function decouper(titre) {
     const i = titre.indexOf(' : ');
@@ -123,10 +123,10 @@ var COTE = window.COTE || {};
       let domaine;
       try { domaine = new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
       return `<a class="btn btn--offre" href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored">`
-        + `<span>Voir l’offre</span><span class="btn__domaine">${esc(domaine)}</span><span class="sr-only"> (nouvel onglet)</span></a>`;
+        + `<span>Voir l’offre</span><span class="btn__domaine">${esc(domaine)}</span><span class="sr-only"> (nouvel onglet, lien d’affiliation)</span></a>`;
     }).join('');
     if (!boutons) return '';
-    return `<div class="offres">${boutons}<p class="offres__mention">Lien${liens.length > 1 ? 's' : ''} marchand${liens.length > 1 ? 's' : ''}, sans affiliation · <a href="#/a-propos">pourquoi ?</a></p></div>`;
+    return `<div class="offres">${boutons}<p class="offres__mention">Lien${liens.length > 1 ? 's' : ''} d’affiliation · <a href="/a-propos/">pourquoi ?</a></p></div>`;
   }
 
   const ariane = (liens, courant) => `<nav class="ariane" aria-label="Fil d’Ariane"><ol>`
@@ -313,7 +313,7 @@ var COTE = window.COTE || {};
     const marques = Array.from(new Set(liste.map(a => a.marque))).sort();
     const html = `
     <section class="page-tete conteneur" aria-labelledby="t-cat">
-      ${ariane([['#/', 'Accueil']], c.nom)}
+      ${ariane([['/', 'Accueil']], c.nom)}
       <p class="kicker"><span class="kicker__accent">Catégorie</span><span>${liste.length} test${liste.length > 1 ? 's' : ''}</span></p>
       <h1 class="page-titre" id="t-cat">${esc(c.nom)}</h1>
       <p class="page-intro">${typo(c.intro)}</p>
@@ -352,7 +352,7 @@ var COTE = window.COTE || {};
     const html = `
     <article class="article">
       <header class="article__tete conteneur">
-        ${ariane([['#/', 'Accueil'], [urlCategorie(c.slug), c.nom]], a.produit)}
+        ${ariane([['/', 'Accueil'], [urlCategorie(c.slug), c.nom]], a.produit)}
         <p class="kicker"><span class="kicker__accent">Fiche</span><span>${esc(c.nom)}</span><time datetime="${a.date}">${dateFr(a.date)}</time><span>par ${esc(a.auteur)}</span><span>${lecture} min de lecture</span></p>
         ${titreHTML(a, 'h1', 'article__titre', 't-article')}
         <p class="article__chapo" data-reveal>${typo(a.chapo)}</p>
@@ -465,7 +465,7 @@ var COTE = window.COTE || {};
       description: p.chapo,
       html: `
       <section class="page-tete conteneur" aria-labelledby="t-apropos">
-        ${ariane([['#/', 'Accueil']], 'À propos')}
+        ${ariane([['/', 'Accueil']], 'À propos')}
         <p class="kicker"><span class="kicker__accent">Le magazine</span></p>
         <h1 class="page-titre" id="t-apropos">${typo(p.titre)}</h1>
         <p class="page-intro">${typo(p.chapo)}</p>
@@ -492,7 +492,7 @@ var COTE = window.COTE || {};
           <p class="kicker"><span class="kicker__accent">Erreur 404</span></p>
           <h1 class="page-titre" id="t-erreur">Cette page n’est pas sur le plan.</h1>
           <p class="page-intro">L’adresse est peut-être mal tapée, ou ce test a changé de place. Les mesures, elles, n’ont pas bougé.</p>
-          <p class="erreur__actions"><a class="btn btn--plein" href="#/">Retour à l’accueil</a><a class="btn btn--ghost" href="#/a-propos">Notre méthode</a></p>
+          <p class="erreur__actions"><a class="btn btn--plein" href="/">Retour à l’accueil</a><a class="btn btn--ghost" href="/a-propos/">Notre méthode</a></p>
         </div>
       </section>`
     };
@@ -528,8 +528,8 @@ var COTE = window.COTE || {};
   function majNav(catSlug) {
     $$('.nav__lien').forEach(l => {
       const h = l.getAttribute('href');
-      if (h === location.hash) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
-      l.classList.toggle('is-actif', h === location.hash || (!!catSlug && h === urlCategorie(catSlug)));
+      if (h === location.pathname) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
+      l.classList.toggle('is-actif', h === location.pathname || (!!catSlug && h === urlCategorie(catSlug)));
     });
   }
 
@@ -726,6 +726,35 @@ var COTE = window.COTE || {};
   }
 
   initLenis();
+
+  if (document.body.dataset.statique) {
+    // Pages statiques pré-rendues : le contenu est déjà dans le HTML,
+    // le JS n'ajoute que les interactions (plan coté, specs, comparateur, filtres).
+    const m = document.getElementById('contenu');
+    const slug = document.body.dataset.slug;
+    const art = slug ? COTE.articles.find(a => a.slug === slug) : null;
+    const une = COTE.articles.find(a => a.une) || parDate()[0];
+    const mini = $('[data-mini]', m);
+    if (mini) nettoyages.push(COTE.schematic.plan(mini, une, { mini: true }).detruire);
+    const comp = $('[data-comparateur]', m);
+    if (comp) comparateur(comp, une);
+    if (art) {
+      const plan = $('[data-plan]', m);
+      if (plan) nettoyages.push(COTE.schematic.plan(plan, art).detruire);
+      const specs = $('[data-specs]', m);
+      if (specs) nettoyages.push(COTE.specs.monter(specs, art).detruire);
+    }
+    if ($('.filtres', m)) {
+      const liste = $$('.carte', m).map(el => COTE.articles.find(a => a.slug === el.dataset.slug)).filter(Boolean);
+      filtres(m, liste);
+    }
+    majNav(document.body.dataset.categorie || null);
+    const lancer = () => animer(m);
+    if (libs) { ctx = g.context(lancer, m); window.ScrollTrigger.refresh(); } else lancer();
+    majDefilement();
+    return;
+  }
+
   const R = COTE.router;
   R.route('/', afficher(vueAccueil));
   R.route('/categorie/:slug', afficher(vueCategorie));
