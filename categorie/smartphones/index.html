@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smartphones : nos tests — Cote</title>
+  <meta name="description" content="Smartphones comparés à l’échelle..">
+  <meta name="theme-color" content="#FAFAF8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cote">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Smartphones : nos tests — Cote">
+  <meta property="og:description" content="Smartphones comparés à l’échelle..">
+  <meta property="og:url" content="https://cote-fr.pages.dev/categorie/smartphones/">
+  <link rel="canonical" href="https://cote-fr.pages.dev/categorie/smartphones/">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Thème appliqué avant le premier affichage : choix enregistré, sinon réglage du système. -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('cote-theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/schematic.css">
+
+  <!-- Bibliothèques facultatives, versions épinglées : sans elles, le site s'affiche sans animation. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha384-z+kih++H4MusvnV4RVSUxpzFn/GVoeNl+dnM4RUkmy8lIBvvB4E1q9sINYhS9Bcj" crossorigin="anonymous"></script>
+
+  <script defer src="/js/liens.js"></script>
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/schematic.js"></script>
+  <script defer src="/js/specs.js"></script>
+  <script defer src="/js/router.js"></script>
+  <script defer src="/js/main.js"></script>
+</head>
+<body data-statique="1" data-categorie="smartphones">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="conteneur site-header__in">
+      <a class="logo" href="/" aria-label="Cote, retour à l’accueil">
+        <svg viewBox="0 0 80 44" aria-hidden="true" focusable="false">
+          <text class="logo__texte" x="0" y="29" textLength="77" lengthAdjust="spacingAndGlyphs">Cote</text>
+          <path class="logo__cote" d="M1 33v10M78 33v10M2 38h75"/>
+          <path class="logo__fleche" d="M1.5 38l5-2.2v4.4zM77.5 38l-5-2.2v4.4z"/>
+        </svg>
+      </a>
+      <nav id="nav" class="nav" aria-label="Navigation principale">
+        <ul class="nav__liste">
+          <li><a class="nav__lien" href="/categorie/ordinateurs/">Ordinateurs</a></li>
+          <li><a class="nav__lien" href="/categorie/smartphones/">Smartphones</a></li>
+          <li><a class="nav__lien" href="/categorie/tablettes/">Tablettes</a></li>
+          <li><a class="nav__lien" href="/categorie/ecrans/">Écrans</a></li>
+          <li><a class="nav__lien" href="/categorie/audio/">Audio</a></li>
+          <li><a class="nav__lien" href="/a-propos/">À propos</a></li>
+        </ul>
+      </nav>
+      <button class="icone-btn theme-toggle" type="button" aria-pressed="false" aria-label="Mode sombre">
+        <svg class="ico-lune" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M17 12.6A7.4 7.4 0 0 1 7.4 3a7.4 7.4 0 1 0 9.6 9.6z"/></svg>
+        <svg class="ico-soleil" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+      </button>
+      <button class="icone-btn burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <span class="burger__barres" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <div class="progression" aria-hidden="true"><span class="progression__barre"></span></div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <section class="page-tete conteneur" aria-labelledby="t-cat">
+      <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><span aria-current="page">Smartphones</span></li></ol></nav>
+      <p class="kicker"><span class="kicker__accent">Catégorie</span><span>8 tests</span></p>
+      <h1 class="page-titre" id="t-cat">Smartphones</h1>
+      <p class="page-intro">Smartphones comparés à l’échelle.</p>
+    </section>
+    <section class="section section--serre conteneur" aria-label="Tests : Smartphones">
+      <form class="filtres" aria-label="Filtrer et trier les tests">
+        <label class="field"><span class="field__label">Marque</span><span class="select-wrap"><select class="select" name="marque"><option value="">Toutes</option><option value="Apple">Apple</option><option value="Fairphone">Fairphone</option><option value="Google">Google</option><option value="Samsung">Samsung</option></select></span></label>
+        <label class="field"><span class="field__label">Prix</span><span class="select-wrap"><select class="select" name="prix"><option value="">Tous les prix</option><option value="300">Moins de 300 €</option><option value="600">Moins de 600 €</option><option value="1000">Moins de 1 000 €</option><option value="1500">Moins de 1 500 €</option></select></span></label>
+        <label class="field"><span class="field__label">Note</span><span class="select-wrap"><select class="select" name="note"><option value="">Toutes les notes</option><option value="7">7 et plus</option><option value="8">8 et plus</option><option value="8.5">8,5 et plus</option></select></span></label>
+        <label class="field"><span class="field__label">Trier par</span><span class="select-wrap"><select class="select" name="tri"><option value="recents">Plus récents</option><option value="note">Mieux notés</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option></select></span></label>
+        <button class="btn btn--ghost btn--petit" type="reset">Réinitialiser</button>
+      </form>
+      <p class="filtres__compteur" aria-live="polite"><b>8</b> tests</p>
+      <div class="grille-cartes" data-grille><article class="carte carte--std" data-slug="apple-iphone-18-pro" data-reveal><div class="media media--4x3"><img class="media__img" src="/assets/img/apple-iphone-18-pro.webp" alt="Apple iPhone 18 Pro" width="1600" height="1200" loading="lazy" decoding="async"></div>
+      <div class="carte__corps">
+        <p class="kicker"><span>Smartphones</span><time datetime="2026-12-14">14 déc. 2026</time></p>
+        <h3 class="carte__titre"><a class="carte__lien" href="/article/apple-iphone-18-pro/"><span class="carte__produit">Apple iPhone 18 Pro</span> <span class="carte__accroche">Fiche et plan coté</span></a></h3>
+        <p class="carte__chapo">Apple iPhone 18 Pro : Apple A20 Pro, 211 g.</p>
+        <p class="carte__pied"><span class="note"><small>Non testé</small></span><span class="carte__prix">1 479 €</span><span class="lire" aria-hidden="true">Lire la fiche<span class="lire__fleche">→</span></span></p>
+      </div>
+    </article><article class="carte carte--cote" data-slug="apple-iphone-18-pro-max" data-reveal><div class="carte__plan" aria-hidden="true"><svg class="silhouette" viewBox="-6.5 -6.5 91.1 192.2" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="k-contour" d="M10.1 0H67.9A10.1 10.1 0 0 1 78 10.1V153.3A10.1 10.1 0 0 1 67.9 163.4H10.1A10.1 10.1 0 0 1 0 153.3V10.1A10.1 10.1 0 0 1 10.1 0Z"/><path class="k-detail" d="M10.1 1.7H67.9A8.4 8.4 0 0 1 76.3 10.1V153.3A8.4 8.4 0 0 1 67.9 161.7H10.1A8.4 8.4 0 0 1 1.7 153.3V10.1A8.4 8.4 0 0 1 10.1 1.7Z"/><path class="k-detail" d="M37.4 5.9A1.6 1.6 0 1 0 40.6 5.9A1.6 1.6 0 1 0 37.4 5.9Z"/><path class="sil-cote" d="M0 167.3V183M78 167.3V183M0 177.8H78M-3.3 181L3.3 174.5M74.7 181L81.3 174.5"/></svg><span class="carte__cote">78 mm</span></div>
+      <div class="carte__corps">
+        <p class="kicker"><span>Smartphones</span><time datetime="2026-12-13">13 déc. 2026</time></p>
+        <h3 class="carte__titre"><a class="carte__lien" href="/article/apple-iphone-18-pro-max/"><span class="carte__produit">Apple iPhone 18 Pro Max</span> <span class="carte__accroche">Fiche et plan coté</span></a></h3>
+        <p class="carte__chapo">Apple iPhone 18 Pro Max : Apple A20 Pro, 249 g.</p>
+        <p class="carte__pied"><span class="note"><small>Non testé</small></span><span class="carte__prix">1 629 €</span><span class="lire" aria-hidden="true">Lire la fiche<span class="lire__fleche">→</span></span></p>
+      </div>
+    </article><article class="carte carte--std" data-slug="apple-iphone-17" data-reveal><div class="media media--4x3"><img class="media__img" src="/assets/img/apple-iphone-17.webp" alt="Apple iPhone 17" width="1600" height="1200" loading="lazy" decoding="async"></div>
+      <div class="carte__corps">
+        <p class="kicker"><span>Smartphones</span><time datetime="2026-12-12">12 déc. 2026</time></p>
+        <h3 class="carte__titre"><a class="carte__lien" href="/article/apple-iphone-17/"><span class="carte__produit">Apple iPhone 17</span> <span class="carte__accroche">Fiche et plan coté</span></a></h3>
+        <p class="carte__chapo">Apple iPhone 17 : Apple A19, 177 g.</p>
+        <p class="carte__pied"><span class="note"><small>Non testé</small></span><span class="carte__prix">969 €</span><span class="lire" aria-hidden="true">Lire la fiche<span class="lire__fleche">→</span></span></p>
+      </div>
+    </article><article class="carte carte--std" data-slug="google-pixel-11-pro" data-reveal><div class="media media--4x3"><img class="media__img" src="/assets/img/google-pixel-11-pro.webp" alt="Google Pixel 11 Pro" width="1600" height="1200" loading="lazy" decoding="async"></div>
+      <div class="carte__corps">
+        <p class="kicker"><span>Smartphones</span><time datetime="2026-12-11">11 déc. 2026</time></p>
+        <h3 class="carte__titre"><a class="carte__lien" href="/article/google-pixel-11-pro/"><span class="carte__produit">Google Pixel 11 Pro</span> <span class="carte__accroche">Fiche et plan coté</span></a></h3>
+        <p class="carte__chapo">Google Pixel 11 Pro : Tensor G6, 204 g.</p>
+        <p class="carte__pied"><span class="note"><small>Non testé</small></span><span class="carte__prix">1 199 €</span><span class="lire" aria-hidden="true">Lire la fiche<span class="lire__fleche">→</span></span></p>
+      </div>
+    </article><article class="carte carte--cote" data-slug="google-pixel-10a" data-reveal><div class="carte__plan" aria-hidden="true"><svg class="silhouette" viewBox="-6.2 -6.2 85.3 181" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="k-contour" d="M9.5 0H63.5A9.5 9.5 0 0 1 73 9.5V144.4A9.5 9.5 0 0 1 63.5 153.9H9.5A9.5 9.5 0 0 1 0 144.4V9.5A9.5 9.5 0 0 1 9.5 0Z"/><path class="k-detail" d="M9.5 1.7H63.5A7.8 7.8 0 0 1 71.3 9.5V144.4A7.8 7.8 0 0 1 63.5 152.2H9.5A7.8 7.8 0 0 1 1.7 144.4V9.5A7.8 7.8 0 0 1 9.5 1.7Z"/><path class="k-detail" d="M34.9 5.9A1.6 1.6 0 1 0 38.1 5.9A1.6 1.6 0 1 0 34.9 5.9Z"/><path class="sil-cote" d="M0 157.6V172.4M73 157.6V172.4M0 167.4H73M-3.1 170.5L3.1 164.4M69.9 170.5L76.1 164.4"/></svg><span class="carte__cote">73 mm</span></div>
+      <div class="carte__corps">
+        <p class="kicker"><span>Smartphones</span><time datetime="2026-12-10">10 déc. 2026</time></p>
+        <h3 class="carte__titre"><a class="carte__lien" href="/article/google-pixel-10a/"><span class="carte__produit">Google Pixel 10a</span> <span class="carte__accroche">Fiche et plan coté</span></a></h3>
+        <p class="carte__chapo">Google Pixel 10a : Tensor G4, 183 g.</p>
+        <p class="carte__pied"><span class="note"><small>Non testé</small></span><span class="carte__prix">549 €</span><span class="lire" aria-hidden="true">Lire la fiche<span class="lire__fleche">→</span></span></p>
+      </div>
+    </article><article class="carte carte--std" data-slug="samsung-galaxy-s26-ultra" data-reveal><div class="media media--4x3"><img class="media__img" src="/assets/img/samsung-galaxy-s26-ultra.webp" alt="Samsung Galaxy S26 Ultra" width="1600" height="1200" loading="lazy" decoding="async"></div>
+      <div class="carte__corps">
+        <p class="kicker"><span>Smartphones</span><time datetime="2026-12-09">9 déc. 2026</time></p>
+        <h3 class="carte__titre"><a class="carte__lien" href="/article/samsung-galaxy-s26-ultra/"><span class="carte__produit">Samsung Galaxy S26 Ultra</span> <span class="carte__accroche">Fiche et plan coté</span></a></h3>
+        <p class="carte__chapo">Samsung Galaxy S26 Ultra : Snapdragon 8 Elite Gen 5, 214 g.</p>
+        <p class="carte__pied"><span class="note"><small>Non testé</small></span><span class="carte__prix">1 469 €</span><span class="lire" aria-hidden="true">Lire la fiche<span class="lire__fleche">→</span></span></p>
+      </div>
+    </article><article class="carte carte--std" data-slug="samsung-galaxy-s26" data-reveal><div class="media media--4x3"><img class="media__img" src="/assets/img/samsung-galaxy-s26.webp" alt="Samsung Galaxy S26" width="1600" height="1200" loading="lazy" decoding="async"></div>
+      <div class="carte__corps">
+        <p class="kicker"><span>Smartphones</span><time datetime="2026-12-08">8 déc. 2026</time></p>
+        <h3 class="carte__titre"><a class="carte__lien" href="/article/samsung-galaxy-s26/"><span class="carte__produit">Samsung Galaxy S26</span> <span class="carte__accroche">Fiche et plan coté</span></a></h3>
+        <p class="carte__chapo">Samsung Galaxy S26 : Exynos 2600, 167 g.</p>
+        <p class="carte__pied"><span class="note"><small>Non testé</small></span><span class="carte__prix">999 €</span><span class="lire" aria-hidden="true">Lire la fiche<span class="lire__fleche">→</span></span></p>
+      </div>
+    </article><article class="carte carte--cote" data-slug="fairphone-6" data-reveal><div class="carte__plan" aria-hidden="true"><svg class="silhouette" viewBox="-6.3 -6.3 85.8 184" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="k-contour" d="M9.5 0H63.8A9.5 9.5 0 0 1 73.3 9.5V147A9.5 9.5 0 0 1 63.8 156.5H9.5A9.5 9.5 0 0 1 0 147V9.5A9.5 9.5 0 0 1 9.5 0Z"/><path class="k-detail" d="M9.5 1.7H63.8A7.8 7.8 0 0 1 71.6 9.5V147A7.8 7.8 0 0 1 63.8 154.8H9.5A7.8 7.8 0 0 1 1.7 147V9.5A7.8 7.8 0 0 1 9.5 1.7Z"/><path class="k-detail" d="M35.1 5.9A1.6 1.6 0 1 0 38.3 5.9A1.6 1.6 0 1 0 35.1 5.9Z"/><path class="sil-cote" d="M0 160.3V175.3M73.3 160.3V175.3M0 170.3H73.3M-3.1 173.4L3.1 167.1M70.2 173.4L76.4 167.1"/></svg><span class="carte__cote">73,3 mm</span></div>
+      <div class="carte__corps">
+        <p class="kicker"><span>Smartphones</span><time datetime="2026-12-07">7 déc. 2026</time></p>
+        <h3 class="carte__titre"><a class="carte__lien" href="/article/fairphone-6/"><span class="carte__produit">Fairphone 6</span> <span class="carte__accroche">Fiche et plan coté</span></a></h3>
+        <p class="carte__chapo">Fairphone 6 : Snapdragon 7s Gen 3, 193 g.</p>
+        <p class="carte__pied"><span class="note"><small>Non testé</small></span><span class="carte__prix">599 €</span><span class="lire" aria-hidden="true">Lire la fiche<span class="lire__fleche">→</span></span></p>
+      </div>
+    </article></div>
+      <p class="filtres__vide" hidden>Aucun test ne correspond à ces filtres. <button class="lien-btn" type="button">Tout afficher</button></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="conteneur">
+      <div class="site-footer__grille">
+        <div>
+          <a class="logo" href="/" aria-label="Cote, retour à l’accueil">
+            <svg viewBox="0 0 80 44" aria-hidden="true" focusable="false">
+              <text class="logo__texte" x="0" y="29" textLength="77" lengthAdjust="spacingAndGlyphs">Cote</text>
+              <path class="logo__cote" d="M1 33v10M78 33v10M2 38h75"/>
+              <path class="logo__fleche" d="M1.5 38l5-2.2v4.4zM77.5 38l-5-2.2v4.4z"/>
+            </svg>
+          </a>
+          <p class="site-footer__baseline">Les tests tech, cotés au millimètre.</p>
+          <p class="affiliation"><strong>Liens d’affiliation.</strong> Certains boutons «&#8239;Voir l’offre&#8239;» sont des liens d’affiliation&#8239;: si vous achetez après avoir cliqué, Cote peut toucher une commission, sans surcoût pour vous. Elle ne change jamais nos notes.</p>
+        </div>
+        <nav aria-label="Les tests">
+          <p class="site-footer__titre">Les tests</p>
+          <ul>
+            <li><a class="u-lien" href="/categorie/ordinateurs/">Ordinateurs</a></li>
+            <li><a class="u-lien" href="/categorie/smartphones/">Smartphones</a></li>
+            <li><a class="u-lien" href="/categorie/tablettes/">Tablettes</a></li>
+            <li><a class="u-lien" href="/categorie/ecrans/">Écrans</a></li>
+            <li><a class="u-lien" href="/categorie/audio/">Audio</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Le magazine">
+          <p class="site-footer__titre">Le magazine</p>
+          <ul>
+            <li><a class="u-lien" href="/a-propos/">Méthode et indépendance</a></li>
+            <li><a class="u-lien" href="/">Derniers tests</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer__mentions">
+        <p>Fiches d’après les données constructeur, prix indicatifs.</p>
+        <p>© 2026 Cote</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
