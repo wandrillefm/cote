@@ -93,19 +93,14 @@ var COTE = window.COTE || {};
       + `<span class="titre__accroche">${typo(accroche)}</span></${balise}>`;
   }
 
-  /** Carte d'article. Variantes : une, std, cote (plan coté), texte (citation). */
+  /** Carte d'article. Variantes : une (grande photo), std (photo).
+      Toute carte montre la vraie photo du produit ; le plan coté reste
+      dans la fiche elle-même, jamais à la place de la photo en liste. */
   function carte(a, variante, extra) {
     const [produit, accroche] = decouper(a.titre), c = cat(a.categorie);
-    let haut = '';
-    if (variante === 'une') haut = media(a, '16x10');
-    else if (variante === 'std') haut = media(a, '4x3');
-    else if (variante === 'cote') {
-      haut = `<div class="carte__plan" aria-hidden="true">${COTE.schematic.silhouette(a, 0, true)}`
-        + `<span class="carte__cote">${COTE.schematic.longueur(a.schematic.largeur, 'mm')}</span></div>`;
-    }
-    const texte = variante === 'texte'
-      ? `<p class="carte__citation">${typo('« ' + a.citation + ' »')}</p>`
-      : `<p class="carte__chapo">${typo(a.chapo)}</p>`;
+    variante = variante === 'une' ? 'une' : 'std';
+    const haut = media(a, variante === 'une' ? '16x10' : '4x3');
+    const texte = `<p class="carte__chapo">${typo(a.chapo)}</p>`;
     return `<article class="carte carte--${variante}${extra ? ' ' + extra : ''}" data-slug="${esc(a.slug)}" data-reveal>${haut}
       <div class="carte__corps">
         <p class="kicker"><span>${esc(c.nom)}</span><time datetime="${a.date}">${dateFr(a.date, true)}</time></p>
@@ -247,7 +242,7 @@ var COTE = window.COTE || {};
     const tries = parDate();
     const une = COTE.articles.find(a => a.une) || tries[0];
     const derniers = tries.filter(a => a !== une).slice(0, 8);
-    const VAR = [['une'], ['std', 'carte--h'], ['cote', 'carte--h'], ['texte'], ['std'], ['cote'], ['std', 'carte--h'], ['texte']];
+    const VAR = [['une'], ['std', 'carte--h'], ['std', 'carte--h'], ['std'], ['std'], ['std'], ['std', 'carte--h'], ['std']];
     const c = cat(une.categorie);
     const html = `
     <section class="hero conteneur" aria-labelledby="t-hero">
@@ -327,7 +322,7 @@ var COTE = window.COTE || {};
         <button class="btn btn--ghost btn--petit" type="reset">Réinitialiser</button>
       </form>
       <p class="filtres__compteur" aria-live="polite"><b>${liste.length}</b> test${liste.length > 1 ? 's' : ''}</p>
-      <div class="grille-cartes" data-grille>${liste.map((a, i) => carte(a, i % 3 === 1 ? 'cote' : 'std')).join('')}</div>
+      <div class="grille-cartes" data-grille>${liste.map(a => carte(a, 'std')).join('')}</div>
       <p class="filtres__vide" hidden>Aucun test ne correspond à ces filtres. <button class="lien-btn" type="button">Tout afficher</button></p>
     </section>`;
     return {
@@ -421,7 +416,7 @@ var COTE = window.COTE || {};
 
       <section class="section conteneur" aria-labelledby="t-similaires">
         ${enTeteSection('', 't-similaires', 'À lire aussi')}
-        <div class="grille-cartes">${similaires.map((x, i) => carte(x, i === 1 ? 'cote' : 'std')).join('')}</div>
+        <div class="grille-cartes">${similaires.map(x => carte(x, 'std')).join('')}</div>
       </section>
     </article>`;
     const jsonld = a.note == null ? {} : {
