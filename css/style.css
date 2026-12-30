@@ -1011,8 +1011,6 @@ main:focus { outline: none; }
 }
 .recap__prix b { color: var(--ink); font: 500 var(--fs-20)/1 var(--mono); }
 .offres { display: grid; gap: 8px; }
-.offres__mention { color: var(--muted); font: 500 var(--fs-11)/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
-.offres__mention a { color: inherit; }
 
 /* Notes par critère + fiche technique */
 .notes-fiche { display: grid; gap: var(--s8); }
@@ -1058,7 +1056,6 @@ main:focus { outline: none; }
 .verdict__pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); }
 .verdict .jauge__txt small, .verdict__mention span { color: inherit; opacity: .75; }
 .verdict .offres { flex: 1 1 260px; max-width: 360px; }
-.verdict .offres__mention { color: inherit; opacity: .75; }
 
 /* ---------- 9. À propos ---------- */
 .apropos { display: grid; gap: var(--s8); }
@@ -1116,8 +1113,6 @@ main:focus { outline: none; }
 .site-footer__grille { display: grid; gap: var(--s5); }
 @media (min-width: 768px) { .site-footer__grille { grid-template-columns: 2fr 1fr 1fr; gap: var(--s6); } }
 .site-footer__baseline { margin-top: 10px; font: 400 var(--fs-20)/1.3 var(--serif); }
-.affiliation { max-width: 56ch; margin-top: var(--s3); color: var(--ink-2); font-size: var(--fs-14); }
-.affiliation strong { color: var(--ink); }
 .site-footer__titre {
   margin-bottom: 12px;
   color: var(--muted);
